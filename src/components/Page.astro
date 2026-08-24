@@ -1,0 +1,102 @@
+---
+import SmoothScroll from "./SmoothScroll.tsx";
+import ScrollProgress from "./ScrollProgress.tsx";
+import Cursor from "./Cursor.tsx";
+import ConceptBanner from "./ConceptBanner.tsx";
+import Navbar from "./Navbar.tsx";
+import Hero from "./Hero.tsx";
+import Manifesto from "./Manifesto.tsx";
+import Services from "./Services.tsx";
+import Differentials from "./Differentials.tsx";
+import Process from "./Process.tsx";
+import Experience from "./Experience.tsx";
+import Testimonials from "./Testimonials.tsx";
+import FAQ from "./FAQ.tsx";
+import Contact from "./Contact.tsx";
+import Footer from "./Footer.tsx";
+---
+
+<SmoothScroll client:load />
+<ScrollProgress client:load />
+<Cursor client:load />
+<ConceptBanner client:load />
+
+<Navbar client:load />
+
+<main id="main">
+  <Hero client:load />
+  <Manifesto client:visible />
+  <Services client:visible />
+  <Differentials client:visible />
+  <Process client:visible />
+  <Experience client:visible />
+  <Testimonials client:visible />
+  <FAQ client:visible />
+  <Contact client:visible />
+</main>
+
+<Footer client:visible />
+
+<style is:global>
+  @import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap");
+
+  :root {
+    --color-canvas: #14100C;
+    --color-surface: #1C1712;
+    --color-surface-elevated: #241D16;
+    --color-text: #F2EBE0;
+    --color-text-muted: #B8A994;
+    --color-border: #3A2E22;
+    --color-accent: #C8895A;
+
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  /* Override site-factory body padding-top — ConceptBanner floats bottom-right */
+  body {
+    padding-top: 0 !important;
+    background-color: #14100C;
+    color: #F2EBE0;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Subtle warm grain on the whole page */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: rgba(200, 137, 90, 0.35);
+    color: #F2EBE0;
+  }
+
+  /* Visible focus for keyboard navigation */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #C8895A;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+</style>
